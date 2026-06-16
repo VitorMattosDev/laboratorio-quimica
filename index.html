@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laboratório Virtual de Química</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="logo">⚗️</div>
+    <div>
+      <h1>Laboratório Virtual de Química</h1>
+      <p>Estudo interativo baseado no <i>Manual de Química</i> — da matéria à química quântica</p>
+    </div>
+  </header>
+
+  <nav class="abas">
+    <button data-aba="inicio" class="ativa">Bancada</button>
+    <button data-aba="tabela">Tabela Periódica</button>
+    <button data-aba="ligacoes">Ligações &amp; Moléculas</button>
+    <button data-aba="reacoes">Reações</button>
+    <button data-aba="calculos">Calculadoras</button>
+    <button data-aba="termo">Termoquímica</button>
+    <button data-aba="eletro">Eletroquímica</button>
+    <button data-aba="organica">Orgânica</button>
+    <button data-aba="cinetica">Cinética</button>
+    <button data-aba="equilibrio">Equilíbrio</button>
+    <button data-aba="nuclear">Nuclear</button>
+    <button data-aba="quantica">Quântica</button>
+    <button data-aba="solido">Estado Sólido</button>
+    <button data-aba="construtor">Construtor</button>
+  </nav>
+
+  <main>
+    <!-- ====================== BANCADA / INÍCIO ====================== -->
+    <section class="tela ativa" id="tela-inicio">
+      <h2 class="titulo-tela">Bem-vindo à bancada</h2>
+      <p class="subtitulo">Um laboratório virtual para estudar química com base no Manual.
+        Explore os átomos, monte ligações e moléculas, e simule reações — tudo com as regras e
+        critérios do manual (eletronegatividade, VSEPR, fila de reatividade, solubilidade).</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">🔬 Tabela Periódica</h3>
+          <p>118 elementos com massa, eletronegatividade, configuração eletrônica (calculada pela
+            ordem de Aufbau) e tendências periódicas. Mapa de calor de eletronegatividade e filtro
+            por categoria.</p>
+          <button class="btn" onclick="LAB.abrirAba('tabela')">Abrir tabela →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">🧲 Ligações &amp; Moléculas</h3>
+          <p>Classifique ligações entre dois átomos pela diferença de eletronegatividade (iônica,
+            covalente polar/apolar), explore a geometria VSEPR e a polaridade das moléculas, e
+            descubra as forças intermoleculares.</p>
+          <button class="btn" onclick="LAB.abrirAba('ligacoes')">Montar ligações →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">⚗️ Simulador de Reações</h3>
+          <p>Balanceie equações automaticamente (frações exatas), classifique o tipo de reação,
+            preveja deslocamentos pela fila de reatividade e precipitados em dupla troca.</p>
+          <button class="btn" onclick="LAB.abrirAba('reacoes')">Simular reações →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">📐 Calculadoras</h3>
+          <p>Estequiometria com reagente limitante e excesso (Vol. IV), equação dos gases ideais
+            <code class="inline">PV=nRT</code> (Vol. V) e cálculo de pH para ácidos/bases fortes e
+            fracos (Vol. VIII).</p>
+          <button class="btn" onclick="LAB.abrirAba('calculos')">Abrir calculadoras →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">🔥 Termoquímica</h3>
+          <p>Energia livre de Gibbs <code class="inline">ΔG = ΔH − T·ΔS</code> com os quatro casos de
+            espontaneidade e temperatura de inversão, mais combinação de etapas pela Lei de Hess (Vol. VI).</p>
+          <button class="btn" onclick="LAB.abrirAba('termo')">Abrir termoquímica →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">🔋 Eletroquímica</h3>
+          <p>Monte células galvânicas com potenciais-padrão: ânodo/cátodo, fem
+            <code class="inline">E°célula</code> e <code class="inline">ΔG° = −nFE°</code> (Vol. IX).</p>
+          <button class="btn" onclick="LAB.abrirAba('eletro')">Abrir eletroquímica →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">🧬 Química Orgânica</h3>
+          <p>Reconheça as funções orgânicas pelo grupo funcional e identifique a função a partir da
+            estrutura condensada (Vol. X).</p>
+          <button class="btn" onclick="LAB.abrirAba('organica')">Abrir orgânica →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">📈 Cinética</h3>
+          <p>Energia de ativação pela equação de Arrhenius (dois pontos) e lei de velocidade
+            <code class="inline">v = k·[A]ᵃ·[B]ᵇ</code> com ordem global (Vol. VII).</p>
+          <button class="btn" onclick="LAB.abrirAba('cinetica')">Abrir cinética →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">⚖️ Equilíbrio</h3>
+          <p>Quociente Q vs K (sentido da reação), princípio de Le Chatelier para todas as
+            perturbações e produto de solubilidade <code class="inline">Kps ↔ s</code> (Vol. VIII).</p>
+          <button class="btn" onclick="LAB.abrirAba('equilibrio')">Abrir equilíbrio →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">☢️ Nuclear</h3>
+          <p>Decaimento α/β/γ com conservação de massa e carga (núcleo-filho automático) e
+            meia-vida — fração restante após n meias-vidas (Vol. XVI).</p>
+          <button class="btn" onclick="LAB.abrirAba('nuclear')">Abrir nuclear →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">🔢 Quântica &amp; Espectroscopia</h3>
+          <p>Validador de números quânticos (n, ℓ, mℓ, ms) com Pauli, capacidade de níveis (2n²),
+            energia de fóton <code class="inline">ΔE = hc/λ</code> e referência de IR (Vols. II e XV).</p>
+          <button class="btn" onclick="LAB.abrirAba('quantica')">Abrir quântica →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">🧊 Estado Sólido</h3>
+          <p>Células unitárias cúbicas (CS, CCC, CFC) com átomos por célula, coordenação e
+            empacotamento, mais a lei de Bragg <code class="inline">nλ = 2d·senθ</code> (Vol. XVI).</p>
+          <button class="btn" onclick="LAB.abrirAba('solido')">Abrir estado sólido →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">🧩 Construtor de Moléculas</h3>
+          <p>Adicione átomos, arraste para posicionar e clique para ligá-los. Verificação de
+            valência em tempo real e fórmula molecular automática (notação de Hill).</p>
+          <button class="btn" onclick="LAB.abrirAba('construtor')">Abrir construtor →</button>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">📖 Fidelidade ao Manual</h3>
+          <p>Cada módulo cita o volume e o critério do <i>Manual de Química</i> usado: ΔEN para
+            ligações (Vol. III), tabelas VSEPR e polaridade (Vol. III), tipos de reação, fila de
+            reatividade e regras de solubilidade (Vol. IV).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== TABELA PERIÓDICA ====================== -->
+    <section class="tela" id="tela-tabela">
+      <h2 class="titulo-tela">Tabela Periódica Interativa</h2>
+      <p class="subtitulo">Clique em um elemento para ver suas propriedades. Use o mapa de calor ou
+        a legenda para realçar grupos.</p>
+
+      <div class="controles-tp">
+        <input type="text" id="tp-busca" placeholder="Buscar por símbolo, nome ou número (Z)…" style="min-width:280px">
+        <button class="btn sec" id="tp-mapa-en">Mapa de eletronegatividade</button>
+      </div>
+
+      <div class="legenda" id="legenda-tp">
+        <span data-cat="alcalino"><i class="cat-alcalino"></i>Alcalinos</span>
+        <span data-cat="alcterroso"><i class="cat-alcterroso"></i>Alcalinoterrosos</span>
+        <span data-cat="transicao"><i class="cat-transicao"></i>Transição</span>
+        <span data-cat="pos-transicao"><i class="cat-pos-transicao"></i>Pós-transição</span>
+        <span data-cat="semimetal"><i class="cat-semimetal"></i>Semimetais</span>
+        <span data-cat="ametal"><i class="cat-ametal"></i>Ametais</span>
+        <span data-cat="halogenio"><i class="cat-halogenio"></i>Halogênios</span>
+        <span data-cat="nobre"><i class="cat-nobre"></i>Gases nobres</span>
+        <span data-cat="lantanideo"><i class="cat-lantanideo"></i>Lantanídeos</span>
+        <span data-cat="actinideo"><i class="cat-actinideo"></i>Actinídeos</span>
+      </div>
+
+      <div class="grade-lab">
+        <div class="tabela-wrap">
+          <div class="tabela" id="tabela-periodica"></div>
+        </div>
+        <div class="painel" id="detalhe-elemento"></div>
+      </div>
+    </section>
+
+    <!-- ====================== LIGAÇÕES & MOLÉCULAS ====================== -->
+    <section class="tela" id="tela-ligacoes">
+      <h2 class="titulo-tela">Ligações &amp; Moléculas</h2>
+      <p class="subtitulo">Ligações <b>intramoleculares</b> (entre átomos) e forças
+        <b>intermoleculares</b> (entre moléculas) — a distinção central do Volume III.</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">🔗 Classificador de ligação (ΔEN)</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Escolha dois átomos: o laboratório calcula a
+            diferença de eletronegatividade e classifica a ligação.</p>
+          <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+            <label class="campo">Átomo A<select id="lig-a"></select></label>
+            <button class="btn sec" id="lig-trocar" title="trocar" style="height:38px">⇄</button>
+            <label class="campo">Átomo B<select id="lig-b"></select></label>
+          </div>
+          <div class="resultado" id="lig-resultado"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">🧪 Explorador de moléculas (VSEPR &amp; polaridade)</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Escolha uma molécula: geometria, ângulo,
+            pares isolados e polaridade — com diagrama.</p>
+          <div class="chips" id="mol-chips"></div>
+          <div class="resultado" id="mol-resultado"></div>
+        </div>
+      </div>
+
+      <div class="painel" style="margin-top:18px">
+        <h3 style="margin-top:0">🌐 Forças intermoleculares</h3>
+        <p style="color:var(--txt-2);font-size:.88rem">Aplica a árvore de decisão do Manual (polar? H
+          ligado a F/O/N?) para identificar a força predominante e comparar pontos de ebulição.</p>
+        <label class="campo" style="max-width:340px">Molécula
+          <select id="inter-selecao"></select></label>
+        <div class="resultado" id="inter-resultado"></div>
+      </div>
+    </section>
+
+    <!-- ====================== REAÇÕES ====================== -->
+    <section class="tela" id="tela-reacoes">
+      <h2 class="titulo-tela">Simulador de Reações</h2>
+      <p class="subtitulo">Balanceie, classifique e preveja reações segundo o Volume IV.</p>
+
+      <div class="painel">
+        <h3 style="margin-top:0">⚖️ Balanceador &amp; classificador</h3>
+        <p style="color:var(--txt-2);font-size:.88rem">Digite a equação (use <code class="inline">-&gt;</code>
+          e <code class="inline">+</code>). O laboratório acha os coeficientes, classifica o tipo e
+          confere a conservação de massa.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="text" id="rx-entrada" style="flex:1;min-width:280px" placeholder="Ex.: Fe + O2 -> Fe2O3">
+          <button class="btn" id="rx-balancear">Balancear</button>
+        </div>
+        <div class="chips" style="margin-top:10px">
+          <span class="chip" data-eq="H2 + O2 -> H2O">H₂ + O₂ → H₂O</span>
+          <span class="chip" data-eq="Fe + O2 -> Fe2O3">Fe + O₂ → Fe₂O₃</span>
+          <span class="chip" data-eq="CaCO3 -> CaO + CO2">CaCO₃ → CaO + CO₂</span>
+          <span class="chip" data-eq="Zn + HCl -> ZnCl2 + H2">Zn + HCl → ZnCl₂ + H₂</span>
+          <span class="chip" data-eq="C3H8 + O2 -> CO2 + H2O">C₃H₈ + O₂ → CO₂ + H₂O</span>
+          <span class="chip" data-eq="NaCl + AgNO3 -> AgCl + NaNO3">NaCl + AgNO₃ → AgCl + NaNO₃</span>
+        </div>
+        <div class="resultado" id="rx-resultado"></div>
+      </div>
+
+      <div class="grade-2" style="margin-top:18px">
+        <div class="painel">
+          <h3 style="margin-top:0">🥇 Deslocamento &amp; fila de reatividade</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Um metal desloca os íons de outro situado à
+            sua direita na fila. Escolha o metal e a solução.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <label class="campo">Metal (substância simples)<select id="rea-metal"></select></label>
+            <label class="campo">Solução de íons<select id="rea-solucao"></select></label>
+          </div>
+          <div class="fila" id="fila-reatividade"></div>
+          <div class="resultado" id="rea-resultado"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">🧫 Dupla troca &amp; precipitação</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Misture dois sais: o laboratório troca os íons
+            e usa as regras de solubilidade para dizer se há precipitado.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label class="campo">Sal 1 — cátion<select id="dt-cat1"></select></label>
+            <label class="campo">Sal 1 — ânion<select id="dt-an1"></select></label>
+            <label class="campo">Sal 2 — cátion<select id="dt-cat2"></select></label>
+            <label class="campo">Sal 2 — ânion<select id="dt-an2"></select></label>
+          </div>
+          <div class="resultado" id="dt-resultado"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== CALCULADORAS ====================== -->
+    <section class="tela" id="tela-calculos">
+      <h2 class="titulo-tela">Calculadoras</h2>
+      <p class="subtitulo">Ferramentas de cálculo dos Volumes IV (estequiometria), V (gases) e VIII (pH).</p>
+
+      <div class="painel">
+        <h3 style="margin-top:0">📐 Estequiometria &amp; reagente limitante</h3>
+        <p style="color:var(--txt-2);font-size:.88rem">Digite a equação, prepare-a (o lab balanceia), informe a quantidade de cada
+          reagente e descubra o limitante, os produtos formados e o excesso.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input type="text" id="st-eq" style="flex:1;min-width:280px" placeholder="Ex.: N2 + H2 -> NH3">
+          <button class="btn" id="st-preparar">Preparar</button>
+        </div>
+        <div id="st-campos" style="margin-top:12px"></div>
+        <div class="resultado" id="st-resultado"></div>
+      </div>
+
+      <div class="grade-2" style="margin-top:18px">
+        <div class="painel">
+          <h3 style="margin-top:0">🎈 Gás ideal (PV = nRT)</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Preencha três campos e deixe um vazio — ele será calculado.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label class="campo">Pressão P (atm)<input type="number" step="any" id="gas-p"></label>
+            <label class="campo">Volume V (L)<input type="number" step="any" id="gas-v"></label>
+            <label class="campo">Quantidade n (mol)<input type="number" step="any" id="gas-n"></label>
+            <label class="campo">Temperatura T (K)<input type="number" step="any" id="gas-t"></label>
+          </div>
+          <button class="btn" id="gas-calcular" style="margin-top:10px">Calcular</button>
+          <div class="resultado" id="gas-resultado"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">🧪 pH / ácido-base</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Calcula o pH a partir da concentração; ácidos/bases fracos usam Ka/Kb.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+            <label class="campo">Tipo
+              <select id="ph-tipo">
+                <option value="acido-forte">Ácido forte</option>
+                <option value="base-forte">Base forte</option>
+                <option value="acido-fraco">Ácido fraco (Ka)</option>
+                <option value="base-fraca">Base fraca (Kb)</option>
+              </select></label>
+            <label class="campo">Concentração C (mol/L)<input type="number" step="any" id="ph-conc" placeholder="0.1"></label>
+            <label class="campo" id="ph-ka-wrap" style="display:none">Ka / Kb<input type="number" step="any" id="ph-ka" placeholder="1.8e-5"></label>
+          </div>
+          <button class="btn" id="ph-calcular" style="margin-top:10px">Calcular pH</button>
+          <div class="resultado" id="ph-resultado"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== TERMOQUÍMICA ====================== -->
+    <section class="tela" id="tela-termo">
+      <h2 class="titulo-tela">Termoquímica</h2>
+      <p class="subtitulo">Espontaneidade pela energia livre de Gibbs e combinação de etapas pela Lei de Hess (Vol. VI).</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">🔥 Energia livre de Gibbs (ΔG = ΔH − T·ΔS)</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Decide a espontaneidade e calcula a temperatura de inversão quando existe.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label class="campo">ΔH (kJ)<input type="number" step="any" id="g-dh"></label>
+            <label class="campo">ΔS (J/K)<input type="number" step="any" id="g-ds"></label>
+            <label class="campo">Temperatura<input type="number" step="any" id="g-t"></label>
+            <label class="campo">Unidade de T
+              <select id="g-unid-t"><option value="C">°C</option><option value="K">K</option></select></label>
+          </div>
+          <button class="btn" id="g-calcular" style="margin-top:10px">Calcular ΔG</button>
+          <div class="resultado" id="g-resultado"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">➕ Lei de Hess</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Some os ΔH das etapas (multiplique ou inverta cada uma) para obter o ΔH da reação global.</p>
+          <div id="hess-etapas"></div>
+          <button class="btn sec" id="hess-add" style="margin-top:4px">+ Adicionar etapa</button>
+          <div class="resultado" id="hess-resultado"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== ELETROQUÍMICA ====================== -->
+    <section class="tela" id="tela-eletro">
+      <h2 class="titulo-tela">Eletroquímica — célula galvânica</h2>
+      <p class="subtitulo">Monte uma pilha com duas semirreações: o lab define ânodo/cátodo, calcula a fem (E°célula) e o ΔG° (Vol. IX).</p>
+
+      <div class="grade-lab">
+        <div class="painel">
+          <h3 style="margin-top:0">🔋 Montar a pilha</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <label class="campo" style="flex:1;min-width:240px">Semirreação A<select id="el-semi1"></select></label>
+            <label class="campo" style="flex:1;min-width:240px">Semirreação B<select id="el-semi2"></select></label>
+          </div>
+          <div class="resultado" id="el-resultado"></div>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">📋 Potenciais-padrão de redução</h3>
+          <div id="el-tabela" style="max-height:420px;overflow:auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== ORGÂNICA ====================== -->
+    <section class="tela" id="tela-organica">
+      <h2 class="titulo-tela">Química Orgânica — funções</h2>
+      <p class="subtitulo">A função orgânica (o grupo funcional) dita o comportamento químico, não o tamanho da cadeia (Vol. X).</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">🧬 Funções orgânicas</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Clique em uma função para ver grupo, sufixo e exemplo.</p>
+          <div class="chips" id="org-funcoes"></div>
+          <div class="resultado" id="org-detalhe"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">🔎 Identificar pela estrutura</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Digite a estrutura condensada e descubra a função.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input type="text" id="org-input" style="flex:1;min-width:220px" placeholder="Ex.: CH3-COOH">
+            <button class="btn" id="org-identificar">Identificar</button>
+          </div>
+          <div class="chips" style="margin-top:10px">
+            <span class="chip" data-org="CH3-CH2-OH">CH₃CH₂OH</span>
+            <span class="chip" data-org="CH3-CO-CH3">CH₃COCH₃</span>
+            <span class="chip" data-org="CH3-CHO">CH₃CHO</span>
+            <span class="chip" data-org="CH3-O-CH3">CH₃OCH₃</span>
+            <span class="chip" data-org="CH3-COOH">CH₃COOH</span>
+            <span class="chip" data-org="CH3-NH2">CH₃NH₂</span>
+            <span class="chip" data-org="CH3-CO-NH2">CH₃CONH₂</span>
+          </div>
+          <div class="resultado" id="org-id-resultado"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== CINÉTICA ====================== -->
+    <section class="tela" id="tela-cinetica">
+      <h2 class="titulo-tela">Cinética Química</h2>
+      <p class="subtitulo">Energia de ativação pela equação de Arrhenius e lei de velocidade (Vol. VII).</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">📈 Arrhenius — energia de ativação</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Dados k em duas temperaturas (em kelvin), calcula Eₐ.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label class="campo">k₁<input type="number" step="any" id="ar-k1"></label>
+            <label class="campo">T₁ (K)<input type="number" step="any" id="ar-t1"></label>
+            <label class="campo">k₂<input type="number" step="any" id="ar-k2"></label>
+            <label class="campo">T₂ (K)<input type="number" step="any" id="ar-t2"></label>
+          </div>
+          <button class="btn" id="ar-calcular" style="margin-top:10px">Calcular Eₐ</button>
+          <div class="resultado" id="ar-resultado"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">⚡ Lei de velocidade</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">v = k·[A]<sup>a</sup>·[B]<sup>b</sup>. Deixe B em branco se não houver.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <label class="campo">k<input type="number" step="any" id="v-k"></label>
+            <label class="campo">[A] (mol/L)<input type="number" step="any" id="v-a"></label>
+            <label class="campo">ordem em A<input type="number" step="any" id="v-oa"></label>
+            <label class="campo">[B] (mol/L)<input type="number" step="any" id="v-b"></label>
+            <label class="campo">ordem em B<input type="number" step="any" id="v-ob"></label>
+          </div>
+          <button class="btn" id="v-calcular" style="margin-top:10px">Calcular v</button>
+          <div class="resultado" id="v-resultado"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== EQUILÍBRIO ====================== -->
+    <section class="tela" id="tela-equilibrio">
+      <h2 class="titulo-tela">Equilíbrio Químico</h2>
+      <p class="subtitulo">Quociente Q vs K, princípio de Le Chatelier e produto de solubilidade Kps (Vol. VIII).</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">⚖️ Quociente Q vs K (A ⇌ B)</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <label class="campo">K<input type="number" step="any" id="q-k"></label>
+            <label class="campo">[A] (mol/L)<input type="number" step="any" id="q-a"></label>
+            <label class="campo">[B] (mol/L)<input type="number" step="any" id="q-b"></label>
+          </div>
+          <button class="btn" id="q-calcular" style="margin-top:10px">Comparar Q e K</button>
+          <div class="resultado" id="q-resultado"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">🔀 Princípio de Le Chatelier</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Para a A + ... ⇌ b B + ... gasosa, escolha os mols de cada lado, o ΔH e a perturbação.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label class="campo">Mols gasosos — reagentes
+              <select id="lc-molr"><option>1</option><option>2</option><option selected>4</option><option>3</option></select></label>
+            <label class="campo">Mols gasosos — produtos
+              <select id="lc-molp"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+            <label class="campo">Reação é
+              <select id="lc-dh"><option value="exo" selected>exotérmica (ΔH&lt;0)</option><option value="endo">endotérmica (ΔH&gt;0)</option></select></label>
+            <label class="campo">Perturbação
+              <select id="lc-pert">
+                <option value="add-reagente">adicionar reagente</option>
+                <option value="add-produto">adicionar produto</option>
+                <option value="pressao">aumentar pressão (comprimir)</option>
+                <option value="aquecer">aquecer</option>
+                <option value="resfriar">resfriar</option>
+                <option value="catalisador">adicionar catalisador</option>
+              </select></label>
+          </div>
+          <div class="resultado" id="lc-resultado"></div>
+        </div>
+      </div>
+
+      <div class="painel" style="margin-top:18px">
+        <h3 style="margin-top:0">🧂 Produto de solubilidade (Kps ↔ s)</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+          <label class="campo">Estequiometria do sal (cátion:ânion)<select id="kps-estequio"></select></label>
+          <label class="campo">Converter
+            <select id="kps-modo"><option value="s2kps">s → Kps</option><option value="kps2s">Kps → s</option></select></label>
+          <label class="campo">Valor de entrada<input type="text" id="kps-valor" placeholder="1.3e-5"></label>
+        </div>
+        <div class="resultado" id="kps-resultado"></div>
+      </div>
+    </section>
+
+    <!-- ====================== NUCLEAR ====================== -->
+    <section class="tela" id="tela-nuclear">
+      <h2 class="titulo-tela">Química Nuclear</h2>
+      <p class="subtitulo">Decaimento radioativo (α, β, γ) com conservação de A e Z, e meia-vida (Vol. XVI).</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">☢️ Decaimento radioativo</h3>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px">
+            <label class="campo">Núcleo-pai<select id="nuc-elem"></select></label>
+            <label class="campo">Massa A<input type="number" id="nuc-a"></label>
+            <label class="campo">Emissão
+              <select id="nuc-tipo">
+                <option value="alfa">alfa (α)</option>
+                <option value="beta">beta menos (β⁻)</option>
+                <option value="pos">beta mais (β⁺)</option>
+                <option value="gama">gama (γ)</option>
+              </select></label>
+          </div>
+          <div class="resultado" id="nuc-resultado"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">⏳ Meia-vida</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Tempo e meia-vida na mesma unidade. Massa inicial é opcional.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+            <label class="campo">Meia-vida t½<input type="number" step="any" id="mv-t12"></label>
+            <label class="campo">Tempo decorrido<input type="number" step="any" id="mv-tempo"></label>
+            <label class="campo">Massa inicial (opc.)<input type="number" step="any" id="mv-m0"></label>
+          </div>
+          <div class="resultado" id="mv-resultado"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== QUÂNTICA / ESPECTROSCOPIA ====================== -->
+    <section class="tela" id="tela-quantica">
+      <h2 class="titulo-tela">Quântica &amp; Espectroscopia</h2>
+      <p class="subtitulo">Números quânticos e o princípio de Pauli (Vol. II); energia de fóton e espectroscopia (Vol. XV).</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">🔢 Validador de números quânticos</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Verifica se o conjunto (n, ℓ, mℓ, ms) é permitido e descreve o orbital.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">
+            <label class="campo">n<input type="number" id="qn-n"></label>
+            <label class="campo">ℓ<input type="number" id="qn-l"></label>
+            <label class="campo">mℓ<input type="number" id="qn-ml"></label>
+            <label class="campo">ms
+              <select id="qn-ms"><option value="0.5">+½</option><option value="-0.5">−½</option></select></label>
+          </div>
+          <div class="resultado" id="qn-resultado"></div>
+        </div>
+
+        <div class="painel">
+          <h3 style="margin-top:0">📦 Capacidade de um nível</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Subníveis, orbitais (n²) e máximo de elétrons (2n²) do nível n.</p>
+          <label class="campo" style="max-width:120px">Nível n<input type="number" id="cap-n" min="1" max="7"></label>
+          <div class="resultado" id="cap-resultado"></div>
+        </div>
+      </div>
+
+      <div class="grade-2" style="margin-top:18px">
+        <div class="painel">
+          <h3 style="margin-top:0">💡 Energia de fóton (ΔE = hc/λ)</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Calcula a energia e identifica a região do espectro.</p>
+          <label class="campo" style="max-width:200px">Comprimento de onda λ (nm)<input type="number" step="any" id="fot-lambda"></label>
+          <div class="resultado" id="fot-resultado"></div>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">🌈 Espectroscopia IR — referência</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Cada grupo vibra numa frequência característica (impressão digital).</p>
+          <div id="ir-tabela"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== ESTADO SÓLIDO ====================== -->
+    <section class="tela" id="tela-solido">
+      <h2 class="titulo-tela">Estado Sólido &amp; Materiais</h2>
+      <p class="subtitulo">Células unitárias cúbicas, empacotamento e a lei de Bragg da difração de raios X (Vol. XVI).</p>
+
+      <div class="grade-2">
+        <div class="painel">
+          <h3 style="margin-top:0">🧊 Célula unitária cúbica</h3>
+          <label class="campo" style="max-width:340px">Tipo de célula<select id="cel-tipo"></select></label>
+          <div class="resultado" id="cel-resultado"></div>
+        </div>
+        <div class="painel">
+          <h3 style="margin-top:0">📐 Lei de Bragg (nλ = 2d·senθ)</h3>
+          <p style="color:var(--txt-2);font-size:.88rem">Preencha 3 campos e deixe 1 vazio. λ e d em pm; θ em graus.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <label class="campo">n (ordem)<input type="number" step="any" id="bg-n"></label>
+            <label class="campo">λ (pm)<input type="number" step="any" id="bg-lambda"></label>
+            <label class="campo">d (pm)<input type="number" step="any" id="bg-d"></label>
+            <label class="campo">θ (graus)<input type="number" step="any" id="bg-theta"></label>
+          </div>
+          <div class="resultado" id="bg-resultado"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== CONSTRUTOR DE MOLÉCULAS ====================== -->
+    <section class="tela" id="tela-construtor">
+      <h2 class="titulo-tela">Construtor de Moléculas</h2>
+      <p class="subtitulo">Monte moléculas livremente: adicione átomos, arraste para posicionar e ligue-os. O lab verifica as valências e mostra a fórmula.</p>
+
+      <div class="grade-lab">
+        <div class="painel">
+          <div class="chips" id="cons-paleta" style="margin-bottom:10px"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <button class="btn sec" id="cons-modo">Modo ligação</button>
+            <button class="btn sec" id="cons-desfazer">Desfazer</button>
+            <button class="btn sec" id="cons-limpar">Limpar</button>
+            <button class="btn sec" id="cons-exemplo">Exemplo (H₂O)</button>
+          </div>
+          <svg id="cons-canvas" viewBox="0 0 600 360" style="width:100%;height:auto;background:var(--bg-2);border:1px solid var(--linha);border-radius:10px;touch-action:none"></svg>
+        </div>
+        <div class="painel" id="cons-info"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Laboratório Virtual de Química · construído a partir do <i>Manual de Química</i> (Série Manuais de Ciências).<br>
+    Modelos didáticos simplificados para estudo — não substituem dados experimentais precisos.
+  </footer>
+
+  <!-- Ordem importa: dados → motor → módulos → navegação -->
+  <script src="js/data.js"></script>
+  <script src="js/quimica.js"></script>
+  <script src="js/app-tabela.js"></script>
+  <script src="js/app-ligacoes.js"></script>
+  <script src="js/app-reacoes.js"></script>
+  <script src="js/app-calculos.js"></script>
+  <script src="js/app-termo.js"></script>
+  <script src="js/app-eletro.js"></script>
+  <script src="js/app-organica.js"></script>
+  <script src="js/app-cinetica.js"></script>
+  <script src="js/app-equilibrio.js"></script>
+  <script src="js/app-nuclear.js"></script>
+  <script src="js/app-quantica.js"></script>
+  <script src="js/app-solido.js"></script>
+  <script src="js/app-construtor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
